@@ -7,12 +7,13 @@ export default function DoctorPanel() {
   const { role, token } = useAuth();
   const [doctors, setDoctors] = useState([]);
   const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
 
   useEffect(() => {
     apiClient
       .get('/doctors')
       .then((res) => setDoctors(res.data.doctors || []))
-      .catch(() => {});
+      .catch(() => setError('Unable to load doctor directory.'));
   }, []);
 
   if (role !== 'doctor') {
@@ -21,6 +22,7 @@ export default function DoctorPanel() {
 
   const toggleAvailability = async (id) => {
     setMessage('');
+    setError('');
     try {
       const res = await apiClient.patch(
         `/doctors/${id}`,
@@ -29,46 +31,73 @@ export default function DoctorPanel() {
       );
       const updated = res.data.doctor;
       setDoctors((prev) => prev.map((d) => (d._id === updated._id ? updated : d)));
-      setMessage(`Updated availability for ${updated.name}`);
+      setMessage(`Updated availability for ${updated.name} (cache invalidated)`);
     } catch (err) {
-      setMessage(err.response?.data?.message || 'Failed to update availability');
+      setError(err.response?.data?.message || 'Failed to update availability');
     }
   };
 
   return (
-    <div className="card">
-      <h2>Doctor Panel</h2>
-      <p style={{ marginBottom: '1rem', color: '#475569' }}>
-        Manage patient consultation status updates (booked → checked-in → in-consultation → completed) and doctor availability.
-      </p>
+    <div>
+      <div className="page-hero">
+        <div className="page-eyebrow">Clinical Command Center</div>
+        <h1 className="page-title">Doctor Panel</h1>
+        <p className="page-subtitle">
+          Manage specialist availability and patient consultation status transitions
+          (booked → checked-in → in-consultation → completed).
+        </p>
+      </div>
 
-      {message && <div className="alert alert-success">{message}</div>}
+      <div className="glass-card">
+        {message && <div className="alert alert-success">{message}</div>}
+        {error && <div className="alert alert-error">{error}</div>}
 
-      <h3 style={{ marginBottom: '0.75rem' }}>Doctor Availability Controls</h3>
-      {doctors.map((doc) => (
-        <div
-          key={doc._id}
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            padding: '0.65rem 0',
-            borderBottom: '1px solid #e2e8f0',
-          }}
-        >
-          <span>
-            <strong>{doc.name}</strong> ({doc.specialization}) —{' '}
-            {doc.isAvailable ? 'Available' : 'Unavailable'}
-          </span>
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={() => toggleAvailability(doc._id)}
-          >
-            Toggle Availability
-          </button>
+        <h3 style={{ marginBottom: '1rem', fontSize: '1.1rem' }}>
+          Specialist Availability Controls
+        </h3>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+          {doctors.map((doc) => (
+            <div
+              key={doc._id}
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                padding: '0.9rem 1.1rem',
+                borderRadius: '16px',
+                background: 'rgba(255, 255, 255, 0.75)',
+                border: '1px solid rgba(15, 23, 42, 0.08)',
+              }}
+            >
+              <div>
+                <strong style={{ fontSize: '1rem' }}>{doc.name}</strong>
+                <div style={{ fontSize: '0.85rem', color: '#6e6e73' }}>
+                  {doc.specialization} · ₹{doc.consultationFee}
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                <span
+                  className="pill-badge"
+                  style={{
+                    backgroundColor: doc.isAvailable ? '#16a34a' : '#6e6e73',
+                  }}
+                >
+                  {doc.isAvailable ? 'Available' : 'Unavailable'}
+                </span>
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => toggleAvailability(doc._id)}
+                >
+                  Toggle
+                </button>
+              </div>
+            </div>
+          ))}
         </div>
-      ))}
+      </div>
     </div>
   );
 }

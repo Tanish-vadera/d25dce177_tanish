@@ -25,7 +25,7 @@ export default function LoginPage() {
     try {
       if (isRegister) {
         await apiClient.post('/auth/register', { name, email, phone, password });
-        setSuccessMsg('Registration successful! Please log in.');
+        setSuccessMsg('Account created. You can now sign in.');
         setIsRegister(false);
         setPassword('');
       } else {
@@ -46,79 +46,133 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="card" style={{ maxWidth: '460px', margin: '2rem auto' }}>
-      <h2>{isRegister ? 'Patient Registration' : 'MediSlot Login'}</h2>
+    <div className="auth-grid">
+      <section className="hero-showcase">
+        <div className="page-eyebrow">MediSlot Clinical Platform</div>
+        <h1 className="hero-headline">
+          Precision scheduling for modern multi-speciality care.
+        </h1>
+        <p className="page-subtitle">
+          Reserve verified doctor slots in seconds, switch seamlessly between in-person and
+          video consultations, and track every visit in real time.
+        </p>
 
-      {error && <div className="alert alert-error">{error}</div>}
-      {successMsg && <div className="alert alert-success">{successMsg}</div>}
+        <div className="bento-mini-grid">
+          <div className="bento-tile">
+            <strong>Zero Double-Booking</strong>
+            <span>Atomic slot conflict protection across every specialist.</span>
+          </div>
+          <div className="bento-tile">
+            <strong>20% Video Savings</strong>
+            <span>Instant fee calculation for remote video consultations.</span>
+          </div>
+          <div className="bento-tile">
+            <strong>Sub-millisecond Cache</strong>
+            <span>Cached specialist directory built for morning rush hours.</span>
+          </div>
+          <div className="bento-tile">
+            <strong>Live Visit Tracking</strong>
+            <span>Follow booked, checked-in, and consultation stages live.</span>
+          </div>
+        </div>
+      </section>
 
-      <form onSubmit={handleSubmit}>
-        {isRegister && (
-          <>
-            <div className="form-group">
-              <label htmlFor="name">Full Name</label>
-              <input
-                id="name"
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-              />
-            </div>
-            <div className="form-group">
-              <label htmlFor="phone">Phone (10 digits)</label>
-              <input
-                id="phone"
-                type="text"
-                pattern="\d{10}"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                required
-              />
-            </div>
-          </>
-        )}
-
-        <div className="form-group">
-          <label htmlFor="email">Email</label>
-          <input
-            id="email"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
+      <section className="glass-card">
+        <div className="segmented-control" style={{ marginBottom: '1.35rem' }}>
+          <button
+            type="button"
+            className={`segmented-btn ${!isRegister ? 'active' : ''}`}
+            onClick={() => {
+              setIsRegister(false);
+              setError('');
+              setSuccessMsg('');
+            }}
+          >
+            Sign In
+          </button>
+          <button
+            type="button"
+            className={`segmented-btn ${isRegister ? 'active' : ''}`}
+            onClick={() => {
+              setIsRegister(true);
+              setError('');
+              setSuccessMsg('');
+            }}
+          >
+            New Patient
+          </button>
         </div>
 
-        <div className="form-group">
-          <label htmlFor="password">Password</label>
-          <input
-            id="password"
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-        </div>
+        <h2 style={{ marginBottom: '1rem', fontSize: '1.35rem', letterSpacing: '-0.02em' }}>
+          {isRegister ? 'Create Patient Account' : 'Welcome back'}
+        </h2>
 
-        <button type="submit" className="btn btn-primary" disabled={loading}>
-          {loading ? 'Please wait...' : isRegister ? 'Register' : 'Login'}
-        </button>
-      </form>
+        {error && <div className="alert alert-error">{error}</div>}
+        {successMsg && <div className="alert alert-success">{successMsg}</div>}
 
-      <div style={{ marginTop: '1rem' }}>
-        <button
-          type="button"
-          className="btn btn-secondary"
-          onClick={() => {
-            setIsRegister(!isRegister);
-            setError('');
-            setSuccessMsg('');
-          }}
-        >
-          {isRegister ? 'Already have an account? Login' : 'New patient? Register here'}
-        </button>
-      </div>
+        <form onSubmit={handleSubmit}>
+          {isRegister && (
+            <>
+              <div className="form-group">
+                <label htmlFor="name">Full Name</label>
+                <input
+                  id="name"
+                  type="text"
+                  placeholder="Aarav Shah"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="form-group">
+                <label htmlFor="phone">Phone (10 digits)</label>
+                <input
+                  id="phone"
+                  type="text"
+                  pattern="\d{10}"
+                  placeholder="9876543210"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  required
+                />
+              </div>
+            </>
+          )}
+
+          <div className="form-group">
+            <label htmlFor="email">Email Address</label>
+            <input
+              id="email"
+              type="email"
+              placeholder="patient@medislot.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="password">Password</label>
+            <input
+              id="password"
+              type="password"
+              placeholder="••••••••"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="btn btn-primary"
+            style={{ width: '100%', marginTop: '0.35rem' }}
+            disabled={loading}
+          >
+            {loading ? 'Please wait...' : isRegister ? 'Create Account' : 'Sign In'}
+          </button>
+        </form>
+      </section>
     </div>
   );
 }

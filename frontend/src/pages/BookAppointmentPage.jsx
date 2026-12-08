@@ -37,8 +37,9 @@ export default function BookAppointmentPage() {
         if (!ignore) {
           const list = res.data.doctors || [];
           setDoctors(list);
-          if (list.length > 0) {
-            setDoctorId(list[0]._id);
+          const firstAvailable = list.find((d) => d.isAvailable) || list[0];
+          if (firstAvailable) {
+            setDoctorId(firstAvailable._id);
           }
         }
       } catch (err) {
@@ -89,84 +90,104 @@ export default function BookAppointmentPage() {
   };
 
   return (
-    <div className="card" style={{ maxWidth: '540px', margin: '1rem auto' }}>
-      <h2>Book an Appointment</h2>
+    <div style={{ maxWidth: '640px', margin: '0 auto' }}>
+      <div className="page-hero">
+        <div className="page-eyebrow">New Consultation</div>
+        <h1 className="page-title">Book an Appointment</h1>
+        <p className="page-subtitle">
+          Select a specialist, preferred date, and consultation mode.
+        </p>
+      </div>
 
-      {loadingDoctors && <p>Loading doctors...</p>}
-      {error && <div className="alert alert-error">{error}</div>}
-      {bookedNo && (
-        <div className="alert alert-success">
-          Appointment confirmed! Your Appointment No: <strong>{bookedNo}</strong>
-        </div>
-      )}
+      <div className="glass-card">
+        {loadingDoctors && <p>Loading specialists...</p>}
+        {error && <div className="alert alert-error">{error}</div>}
+        {bookedNo && (
+          <div className="alert alert-success">
+            Appointment confirmed! Reference No: <strong>{bookedNo}</strong>
+          </div>
+        )}
 
-      <form onSubmit={handleSubmit}>
-        <div className="form-group">
-          <label htmlFor="doctor">Doctor</label>
-          <select
-            id="doctor"
-            value={doctorId}
-            onChange={(e) => setDoctorId(e.target.value)}
-            required
+        <form onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label htmlFor="doctor">Specialist</label>
+            <select
+              id="doctor"
+              value={doctorId}
+              onChange={(e) => setDoctorId(e.target.value)}
+              required
+            >
+              {doctors.map((doc) => (
+                <option key={doc._id} value={doc._id} disabled={!doc.isAvailable}>
+                  {doc.name} — {doc.specialization} (₹{doc.consultationFee})
+                  {!doc.isAvailable ? ' [Unavailable]' : ''}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="date">Appointment Date</label>
+            <input
+              id="date"
+              type="date"
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="timeSlot">Time Slot</label>
+            <div className="slot-grid" role="group" aria-label="Time Slot">
+              {TIME_SLOTS.map((slot) => (
+                <button
+                  key={slot}
+                  type="button"
+                  className={`slot-pill ${timeSlot === slot ? 'selected' : ''}`}
+                  onClick={() => setTimeSlot(slot)}
+                >
+                  {slot}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="visitType">Visit Type</label>
+            <div className="segmented-control">
+              <button
+                type="button"
+                className={`segmented-btn ${visitType === 'in-person' ? 'active' : ''}`}
+                onClick={() => setVisitType('in-person')}
+              >
+                In-Person (100%)
+              </button>
+              <button
+                type="button"
+                className={`segmented-btn ${visitType === 'video' ? 'active' : ''}`}
+                onClick={() => setVisitType('video')}
+              >
+                Video Visit (20% Off)
+              </button>
+            </div>
+          </div>
+
+          <div className="fee-preview">
+            <span>Payable fee:</span>
+            <span>₹{payableFee}</span>
+          </div>
+
+          <button
+            type="submit"
+            className="btn btn-primary"
+            style={{ width: '100%' }}
+            disabled={submitting || loadingDoctors}
           >
-            {doctors.map((doc) => (
-              <option key={doc._id} value={doc._id} disabled={!doc.isAvailable}>
-                {doc.name} — {doc.specialization} (₹{doc.consultationFee})
-                {!doc.isAvailable ? ' [Unavailable]' : ''}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="form-group">
-          <label htmlFor="date">Date</label>
-          <input
-            id="date"
-            type="date"
-            value={date}
-            onChange={(e) => setDate(e.target.value)}
-            required
-          />
-        </div>
-
-        <div className="form-group">
-          <label htmlFor="timeSlot">Time Slot</label>
-          <select
-            id="timeSlot"
-            value={timeSlot}
-            onChange={(e) => setTimeSlot(e.target.value)}
-            required
-          >
-            {TIME_SLOTS.map((slot) => (
-              <option key={slot} value={slot}>
-                {slot}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="form-group">
-          <label htmlFor="visitType">Visit Type</label>
-          <select
-            id="visitType"
-            value={visitType}
-            onChange={(e) => setVisitType(e.target.value)}
-          >
-            <option value="in-person">In-Person (100% fee)</option>
-            <option value="video">Video Consultation (80% fee)</option>
-          </select>
-        </div>
-
-        <div className="fee-preview">Payable fee: ₹{payableFee}</div>
-
-        <button
-          type="submit"
-          className="btn btn-primary"
-          disabled={submitting || loadingDoctors}
-        >
-          {submitting ? 'Booking...' : 'Confirm Booking'}
-        </button>
-      </form>
+            {submitting ? 'Confirming Slot...' : 'Confirm Appointment'}
+          </button>
+        </form>
+      </div>
     </div>
   );
 }

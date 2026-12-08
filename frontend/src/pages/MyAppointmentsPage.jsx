@@ -80,15 +80,45 @@ export default function MyAppointmentsPage() {
       (visitTypeFilter === 'All' || a.visitType === visitTypeFilter)
   );
 
+  const activeCount = appointments.filter((a) =>
+    ['booked', 'checked-in', 'in-consultation'].includes(a.status)
+  ).length;
+  const completedCount = appointments.filter((a) => a.status === 'completed').length;
+
   return (
     <div>
-      <h2>My Appointments</h2>
+      <div className="page-hero">
+        <div className="page-eyebrow">Patient Portal</div>
+        <h1 className="page-title">My Appointments</h1>
+        <p className="page-subtitle">
+          Track upcoming visits, filter by consultation mode, or cancel booked slots.
+        </p>
+      </div>
+
+      {!loading && !error && (
+        <div className="kpi-strip">
+          <div className="kpi-card">
+            <div className="kpi-label">Total Bookings</div>
+            <div className="kpi-value">{appointments.length}</div>
+          </div>
+          <div className="kpi-card">
+            <div className="kpi-label">Active / Upcoming</div>
+            <div className="kpi-value" style={{ color: '#0071e3' }}>
+              {activeCount}
+            </div>
+          </div>
+          <div className="kpi-card">
+            <div className="kpi-label">Completed Visits</div>
+            <div className="kpi-value" style={{ color: '#16a34a' }}>
+              {completedCount}
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className="filters-bar">
         <div>
-          <label htmlFor="statusFilter" style={{ marginRight: '0.5rem', fontWeight: 600 }}>
-            Status:
-          </label>
+          <label htmlFor="statusFilter">Status</label>
           <select
             id="statusFilter"
             value={statusFilter}
@@ -104,9 +134,7 @@ export default function MyAppointmentsPage() {
         </div>
 
         <div>
-          <label htmlFor="visitTypeFilter" style={{ marginRight: '0.5rem', fontWeight: 600 }}>
-            Visit Type:
-          </label>
+          <label htmlFor="visitTypeFilter">Visit Type</label>
           <select
             id="visitTypeFilter"
             value={visitTypeFilter}
@@ -119,11 +147,11 @@ export default function MyAppointmentsPage() {
         </div>
       </div>
 
-      {loading && <p>Loading appointments...</p>}
+      {loading && <div className="glass-card">Loading appointments...</div>}
       {error && <div className="alert alert-error">{error}</div>}
 
       {!loading && !error && filteredAppointments.length === 0 && (
-        <div className="card">No appointments match the selected filters.</div>
+        <div className="glass-card">No appointments match the selected filters.</div>
       )}
 
       <div className="appointment-grid">
