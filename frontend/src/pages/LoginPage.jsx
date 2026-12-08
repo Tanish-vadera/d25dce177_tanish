@@ -48,36 +48,42 @@ export default function LoginPage() {
   return (
     <div className="auth-grid">
       <section className="hero-showcase">
-        <div className="page-eyebrow">MediSlot Clinical Platform</div>
+        <div className="page-eyebrow">MediSlot Clinical OS</div>
         <h1 className="hero-headline">
-          Precision scheduling for modern multi-speciality care.
+          Zero-clash hospital scheduling, engineered for speed.
         </h1>
         <p className="page-subtitle">
-          Reserve verified doctor slots in seconds, switch seamlessly between in-person and
-          video consultations, and track every visit in real time.
+          Live specialist availability, atomic slot locking, and instant video or in-person
+          consultations in one unified clinical interface.
         </p>
+
+        <div className="holo-pass">
+          <div className="pulse-line">
+            <span className="led-dot green" />
+            <span>LIVE CLINICAL QUEUE ACTIVE</span>
+          </div>
+          <div style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: '0.25rem' }}>
+            Real-Time Specialist Availability &amp; Fee Engine
+          </div>
+          <div style={{ fontSize: '0.86rem', color: '#a1a1aa' }}>
+            Cached directory response with automatic 20% video consultation pricing and
+            event-driven SMS reminders.
+          </div>
+        </div>
 
         <div className="bento-mini-grid">
           <div className="bento-tile">
-            <strong>Zero Double-Booking</strong>
-            <span>Atomic slot conflict protection across every specialist.</span>
+            <strong>Atomic Conflict Lock</strong>
+            <span>Prevents double-booking across identical doctor slots.</span>
           </div>
           <div className="bento-tile">
             <strong>20% Video Savings</strong>
-            <span>Instant fee calculation for remote video consultations.</span>
-          </div>
-          <div className="bento-tile">
-            <strong>Sub-millisecond Cache</strong>
-            <span>Cached specialist directory built for morning rush hours.</span>
-          </div>
-          <div className="bento-tile">
-            <strong>Live Visit Tracking</strong>
-            <span>Follow booked, checked-in, and consultation stages live.</span>
+            <span>Server-verified pricing for remote video visits.</span>
           </div>
         </div>
       </section>
 
-      <section className="glass-card">
+      <section className="glass-card auth-card-fixed">
         <div className="segmented-control" style={{ marginBottom: '1.35rem' }}>
           <button
             type="button"
@@ -166,7 +172,7 @@ export default function LoginPage() {
           <button
             type="submit"
             className="btn btn-primary"
-            style={{ width: '100%', marginTop: '0.35rem' }}
+            style={{ width: '100%', marginTop: '0.4rem' }}
             disabled={loading}
           >
             {loading ? 'Please wait...' : isRegister ? 'Create Account' : 'Sign In'}

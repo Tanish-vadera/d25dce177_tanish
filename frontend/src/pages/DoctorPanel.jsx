@@ -56,7 +56,7 @@ export default function DoctorPanel() {
           Specialist Availability Controls
         </h3>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
           {doctors.map((doc) => (
             <div
               key={doc._id}
@@ -64,26 +64,24 @@ export default function DoctorPanel() {
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
-                padding: '0.9rem 1.1rem',
-                borderRadius: '16px',
-                background: 'rgba(255, 255, 255, 0.75)',
-                border: '1px solid rgba(15, 23, 42, 0.08)',
+                padding: '1rem 1.2rem',
+                borderRadius: '18px',
+                background: 'rgba(255, 255, 255, 0.04)',
+                border: '1px solid rgba(255, 255, 255, 0.1)',
               }}
             >
               <div>
                 <strong style={{ fontSize: '1rem' }}>{doc.name}</strong>
-                <div style={{ fontSize: '0.85rem', color: '#6e6e73' }}>
+                <div style={{ fontSize: '0.85rem', color: '#a1a1aa' }}>
                   {doc.specialization} · ₹{doc.consultationFee}
                 </div>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
                 <span
-                  className="pill-badge"
-                  style={{
-                    backgroundColor: doc.isAvailable ? '#16a34a' : '#6e6e73',
-                  }}
+                  className={`led-badge ${doc.isAvailable ? 'available' : 'unavailable'}`}
                 >
+                  <span className={`led-dot ${doc.isAvailable ? 'green' : 'red'}`} />
                   {doc.isAvailable ? 'Available' : 'Unavailable'}
                 </span>
                 <button

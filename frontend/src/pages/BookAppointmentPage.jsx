@@ -90,12 +90,12 @@ export default function BookAppointmentPage() {
   };
 
   return (
-    <div style={{ maxWidth: '640px', margin: '0 auto' }}>
+    <div style={{ maxWidth: '760px', margin: '0 auto' }}>
       <div className="page-hero">
         <div className="page-eyebrow">New Consultation</div>
         <h1 className="page-title">Book an Appointment</h1>
         <p className="page-subtitle">
-          Select a specialist, preferred date, and consultation mode.
+          Choose an available specialist (green indicator), pick your date, and lock a slot.
         </p>
       </div>
 
@@ -110,20 +110,38 @@ export default function BookAppointmentPage() {
 
         <form onSubmit={handleSubmit}>
           <div className="form-group">
-            <label htmlFor="doctor">Specialist</label>
-            <select
-              id="doctor"
-              value={doctorId}
-              onChange={(e) => setDoctorId(e.target.value)}
-              required
-            >
-              {doctors.map((doc) => (
-                <option key={doc._id} value={doc._id} disabled={!doc.isAvailable}>
-                  {doc.name} — {doc.specialization} (₹{doc.consultationFee})
-                  {!doc.isAvailable ? ' [Unavailable]' : ''}
-                </option>
-              ))}
-            </select>
+            <label>Select Specialist (Live Status)</label>
+            <div className="doctor-selector-grid">
+              {doctors.map((doc) => {
+                const isSelected = doc._id === doctorId;
+                return (
+                  <button
+                    key={doc._id}
+                    type="button"
+                    disabled={!doc.isAvailable}
+                    onClick={() => setDoctorId(doc._id)}
+                    className={`doctor-option-card ${isSelected ? 'selected' : ''}`}
+                  >
+                    <div className="doctor-option-top">
+                      <span className="doctor-option-name">{doc.name}</span>
+                      <span
+                        className={`led-badge ${doc.isAvailable ? 'available' : 'unavailable'
+                          }`}
+                      >
+                        <span
+                          className={`led-dot ${doc.isAvailable ? 'green' : 'red'}`}
+                        />
+                        {doc.isAvailable ? 'Available' : 'Unavailable'}
+                      </span>
+                    </div>
+                    <div className="doctor-option-meta">
+                      <span>{doc.specialization}</span>
+                      <strong style={{ color: '#f5f5f7' }}>₹{doc.consultationFee}</strong>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           <div className="form-group">
@@ -138,7 +156,7 @@ export default function BookAppointmentPage() {
           </div>
 
           <div className="form-group">
-            <label htmlFor="timeSlot">Time Slot</label>
+            <label>Time Slot</label>
             <div className="slot-grid" role="group" aria-label="Time Slot">
               {TIME_SLOTS.map((slot) => (
                 <button
@@ -154,7 +172,7 @@ export default function BookAppointmentPage() {
           </div>
 
           <div className="form-group">
-            <label htmlFor="visitType">Visit Type</label>
+            <label>Visit Type</label>
             <div className="segmented-control">
               <button
                 type="button"
@@ -175,14 +193,14 @@ export default function BookAppointmentPage() {
 
           <div className="fee-preview">
             <span>Payable fee:</span>
-            <span>₹{payableFee}</span>
+            <span style={{ color: '#2997ff', fontSize: '1.25rem' }}>₹{payableFee}</span>
           </div>
 
           <button
             type="submit"
             className="btn btn-primary"
             style={{ width: '100%' }}
-            disabled={submitting || loadingDoctors}
+            disabled={submitting || loadingDoctors || !selectedDoctor?.isAvailable}
           >
             {submitting ? 'Confirming Slot...' : 'Confirm Appointment'}
           </button>
