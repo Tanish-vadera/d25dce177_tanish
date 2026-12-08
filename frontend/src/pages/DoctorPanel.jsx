@@ -66,13 +66,13 @@ export default function DoctorPanel() {
                 alignItems: 'center',
                 padding: '1rem 1.2rem',
                 borderRadius: '18px',
-                background: 'rgba(255, 255, 255, 0.04)',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
+                background: 'var(--bg-paper)',
+                border: '1px solid var(--border-line)',
               }}
             >
               <div>
                 <strong style={{ fontSize: '1rem' }}>{doc.name}</strong>
-                <div style={{ fontSize: '0.85rem', color: '#a1a1aa' }}>
+                <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
                   {doc.specialization} · ₹{doc.consultationFee}
                 </div>
               </div>

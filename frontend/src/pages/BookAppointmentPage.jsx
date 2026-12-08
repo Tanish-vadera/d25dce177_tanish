@@ -136,7 +136,9 @@ export default function BookAppointmentPage() {
                     </div>
                     <div className="doctor-option-meta">
                       <span>{doc.specialization}</span>
-                      <strong style={{ color: '#f5f5f7' }}>₹{doc.consultationFee}</strong>
+                      <strong style={{ color: 'var(--text-primary)' }}>
+                        ₹{doc.consultationFee}
+                      </strong>
                     </div>
                   </button>
                 );
@@ -193,7 +195,9 @@ export default function BookAppointmentPage() {
 
           <div className="fee-preview">
             <span>Payable fee:</span>
-            <span style={{ color: '#2997ff', fontSize: '1.25rem' }}>₹{payableFee}</span>
+            <span style={{ color: 'var(--accent)', fontSize: '1.25rem' }}>
+              ₹{payableFee}
+            </span>
           </div>
 
           <button

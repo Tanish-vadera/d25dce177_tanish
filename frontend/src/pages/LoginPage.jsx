@@ -65,7 +65,7 @@ export default function LoginPage() {
           <div style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: '0.25rem' }}>
             Real-Time Specialist Availability &amp; Fee Engine
           </div>
-          <div style={{ fontSize: '0.86rem', color: '#a1a1aa' }}>
+          <div style={{ fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
             Cached directory response with automatic 20% video consultation pricing and
             event-driven SMS reminders.
           </div>
